@@ -2,9 +2,11 @@
 
 Sistema acadêmico de agendamento de bancas e envio de PDFs de TCC.
 
+Aluno:Luis Augusto Sabino Mocva
+
 ## Etapa 1 · Ambiente de desenvolvimento com Docker
 
-1. No Windows, instale e abra o Docker Desktop com o backend WSL 2. [Guia oficial de instalação](https://docs.docker.com/desktop/setup/install/windows-install/).
+1. No Windows, instale e abra o Docker Desktop com o backend WSL 2
 2. Abra o PowerShell na pasta que contém `bancatcc` e execute:
 
    ```powershell
@@ -26,7 +28,7 @@ O Dockerfile fixa a versão do Node.js. O `npm ci` instala as dependências a pa
 
 Para validar o build dentro do Docker, rode `docker compose run --rm frontend npm run build`.
 
-### Execução com npm (exigida no enunciado)
+### Execução com npm
 
 Na pasta `bancatcc`, com Node.js 22.22.0, rode `npm install`. Inicie `npm run api` em um terminal e `npm run dev` em outro. O build é executado com `npm run build`.
 
@@ -62,5 +64,8 @@ O coordenador tem acesso aos cadastros de salas, períodos letivos e professores
 - **RF05** · Cadastro de TCC pelo aluno com orientador, coorientador opcional e período letivo.
 - **RF06–RF08** · Registro de versões, validação de PDF de até 20 MB e histórico de pareceres para aluno, orientador e coorientador. O JSON Server guarda somente os metadados dos arquivos.
 - **RF09** · Aprovação ou rejeição pelo orientador. Aprovar uma versão pré-banca de um TCC em andamento o deixa apto para solicitar banca.
+- **RF10** · Solicitação de banca para TCC apto, com PDF pré-banca aprovado e indicação de presidente, dois avaliadores e suplente.
+- **RF11** · Bloqueio de conflitos de sala na solicitação e no reagendamento. Um horário pode começar no instante em que o anterior termina.
+- **RF12** · Agenda da coordenação com filtro por status, confirmação, reagendamento e cancelamento.
 
 Para consultar bancas com TCC e membros, use `/bancas?_expand=tcc&_embed=membrosBanca`. Consulte salas em `/salas` e associe pelo `salaId` quando ele estiver presente. Bancas remotas omitem `salaId` para evitar erros de exclusão com chaves nulas no JSON Server 0.17.4. Nessa versão, `_expand=sala` exige que todas as bancas consultadas tenham sala.

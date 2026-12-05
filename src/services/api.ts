@@ -51,6 +51,9 @@ export function criarServico<T extends { id: number }>(colecao: string) {
     atualizar(id: number, dados: Partial<Dados>) {
       return requestJson<T>(`${colecao}/${id}`, { method: 'PATCH', body: JSON.stringify(dados) })
     },
+    substituir(id: number, dados: Dados) {
+      return requestJson<T>(`${colecao}/${id}`, { method: 'PUT', body: JSON.stringify(dados) })
+    },
     async excluir(id: number): Promise<void> {
       await request(`${colecao}/${id}`, { method: 'DELETE' })
     },

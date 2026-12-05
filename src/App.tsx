@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Area, { Inicio } from './pages/Area'
 import type { Sessao } from './pages/Area'
+import AgendaBancas from './pages/AgendaBancas'
 import CadastrarTcc from './pages/CadastrarTcc'
 import Login from './pages/Login'
 import Periodos from './pages/Periodos'
 import Professores from './pages/Professores'
 import Salas from './pages/Salas'
+import SolicitarBanca from './pages/SolicitarBanca'
 import VersoesTcc from './pages/VersoesTcc'
 import type { Usuario } from './models/Usuario'
 import { rotaPerfil } from './rotas'
@@ -64,6 +66,7 @@ export default function App() {
           <Route index element={<Inicio perfil="ALUNO" />} />
           <Route path="tcc" element={<CadastrarTcc />} />
           <Route path="pdfs" element={<VersoesTcc perfil="ALUNO" />} />
+          <Route path="bancas" element={<SolicitarBanca />} />
         </Route>
         <Route path="/professor" element={<Area perfil="PROFESSOR" usuario={usuario} sair={sair} />}>
           <Route index element={<Inicio perfil="PROFESSOR" />} />
@@ -74,6 +77,7 @@ export default function App() {
           <Route path="salas" element={<Salas />} />
           <Route path="periodos" element={<Periodos />} />
           <Route path="professores" element={<Professores />} />
+          <Route path="bancas" element={<AgendaBancas />} />
         </Route>
         <Route path="*" element={<Navigate to={destino} replace />} />
       </Routes>

@@ -17,6 +17,7 @@ const menus: Record<PerfilUsuario, MenuItem[]> = {
     { to: '/aluno', label: 'Início', end: true },
     { to: '/aluno/tcc', label: 'Cadastrar TCC' },
     { to: '/aluno/pdfs', label: 'Envio de PDF' },
+    { to: '/aluno/bancas', label: 'Solicitar banca' },
   ],
   PROFESSOR: [
     { to: '/professor', label: 'Início', end: true },
@@ -27,6 +28,7 @@ const menus: Record<PerfilUsuario, MenuItem[]> = {
     { to: '/coordenador/salas', label: 'Salas' },
     { to: '/coordenador/periodos', label: 'Períodos letivos' },
     { to: '/coordenador/professores', label: 'Professores' },
+    { to: '/coordenador/bancas', label: 'Agenda de bancas' },
   ],
 }
 
