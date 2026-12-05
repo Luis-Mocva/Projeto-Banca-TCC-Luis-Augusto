@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react'
 import { mensagemErro } from '../services/mensagemErro'
 
-export function useConsulta<T>(consultar: () => Promise<T>) {
-  const [resultado, setResultado] = useState<{ consulta: typeof consultar; dados?: T; erro?: string }>()
+export function useConsulta<T>(consultar: () => Promise<T>, chave?: string) {
+  const [resultado, setResultado] = useState<{ consulta: typeof consultar; chave?: string; dados?: T; erro?: string }>()
   const [tentativa, setTentativa] = useState(0)
 
   useEffect(() => {
     let ativo = true
     consultar().then((dados) => {
-      if (ativo) setResultado({ consulta: consultar, dados })
+      if (ativo) setResultado({ consulta: consultar, chave, dados })
     }).catch((erro: unknown) => {
-      if (ativo) setResultado({ consulta: consultar, erro: mensagemErro(erro) })
+      if (ativo) setResultado({ consulta: consultar, chave, erro: mensagemErro(erro) })
     })
     return () => { ativo = false }
-  }, [consultar, tentativa])
+  }, [consultar, chave, tentativa])
 
-  const atual = resultado?.consulta === consultar ? resultado : undefined
+  const atual = resultado?.consulta === consultar && resultado.chave === chave ? resultado : undefined
   return {
     dados: atual?.dados,
     erro: atual?.erro,

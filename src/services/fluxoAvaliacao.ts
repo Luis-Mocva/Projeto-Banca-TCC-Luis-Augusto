@@ -6,6 +6,7 @@ import type { Tcc } from '../models/Tcc'
 import { arquivoService } from './arquivoService'
 import { avaliacaoService } from './avaliacaoService'
 import { bancaService } from './bancaService'
+import { avisarBanca } from './fluxoNotificacao'
 import { listarTccsDoAluno } from './fluxoTcc'
 import { membroBancaService } from './membroBancaService'
 import { professorService } from './professorService'
@@ -69,6 +70,7 @@ async function publicarResultado(banca: Banca) {
     const resultado = calcularResultadoBanca(membros, avaliacoes)
     if (!resultado) return false
     atualizada = await bancaService.atualizar(banca.id, { ...resultado, status: 'REALIZADA' })
+    await avisarBanca(atualizada, 'RESULTADO', (titulo) => `O resultado da banca de “${titulo}” foi publicado.`)
   }
   if (!atualizada.resultado) return false
   const tcc = await tccService.buscarPorId(banca.tccId)

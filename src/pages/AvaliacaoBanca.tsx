@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { FormEvent } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import Alert from '../components/Alert'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
@@ -125,7 +125,7 @@ export default function AvaliacaoBanca() {
             <p className="mb-2">PDF avaliado: versão {selecionada.arquivo.versao} · {selecionada.arquivo.nomeOriginal}</p>
             <p className="mb-2">Avaliações dos titulares: {selecionada.titularesAvaliados} de {selecionada.titulares}</p>
             {selecionada.banca.resultado && selecionada.banca.notaFinal !== undefined && (
-              <p className="mb-2"><strong>{rotulosResultado[selecionada.banca.resultado]}</strong> · Nota final {formatarNota.format(selecionada.banca.notaFinal)}</p>
+              <p className="mb-2"><strong>{rotulosResultado[selecionada.banca.resultado]}</strong> · Nota final {formatarNota.format(selecionada.banca.notaFinal)} · <Link to={`/professor/atas/${selecionada.banca.id}`}>Ver ata</Link></p>
             )}
             {selecionada.podeConcluir && (
               <Button onClick={publicar} disabled={publicando}>{publicando ? 'Publicando…' : 'Concluir publicação do resultado'}</Button>

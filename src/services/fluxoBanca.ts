@@ -1,9 +1,12 @@
-import { bancaAtiva, exigeLink, exigeSala, inicioEmMs, linkRemotoValido, sobrepoeHorario } from '../models/agendamento'
+import { bancaAtiva, exigeLink, exigeSala, formatarHorario, inicioEmMs, linkRemotoValido, sobrepoeHorario } from '../models/agendamento'
+import { intervalosLivres } from '../models/disponibilidade'
 import type { HorarioBanca } from '../models/agendamento'
 import type { Banca } from '../models/Banca'
 import type { MembroBanca } from '../models/MembroBanca'
 import { arquivoService } from './arquivoService'
 import { bancaService } from './bancaService'
+import { disponibilidadeService } from './disponibilidadeService'
+import { avisarBanca } from './fluxoNotificacao'
 import { listarOpcoesDoTcc, listarTccsDoAluno } from './fluxoTcc'
 import { membroBancaService } from './membroBancaService'
 import { salaService } from './salaService'
@@ -44,8 +47,8 @@ async function validarHorario(horario: HorarioBanca, bancaId?: number): Promise<
 }
 
 export async function carregarSolicitacoes(usuarioId: number) {
-  const [tccs, salas, { orientadores }] = await Promise.all([
-    listarTccsDoAluno(usuarioId), salaService.listar(), listarOpcoesDoTcc(),
+  const [tccs, salas, { orientadores }, agenda] = await Promise.all([
+    listarTccsDoAluno(usuarioId), salaService.listar(), listarOpcoesDoTcc(), carregarOcupacao(),
   ])
   const trabalhos = await Promise.all(tccs.map(async (tcc) => {
     const [bancas, arquivos] = await Promise.all([
@@ -54,7 +57,14 @@ export async function carregarSolicitacoes(usuarioId: number) {
     ])
     return { tcc, bancas, arquivos: arquivos.sort((a, b) => b.versao - a.versao) }
   }))
-  return { trabalhos, salas, professores: orientadores }
+  return { trabalhos, salas, professores: orientadores, agenda }
+}
+
+async function carregarOcupacao() {
+  const [disponibilidades, bancas, membros] = await Promise.all([
+    disponibilidadeService.listar(), bancaService.listar(), membroBancaService.listar(),
+  ])
+  return { disponibilidades, bancas, membros }
 }
 
 export async function solicitarBanca(usuarioId: number, dados: Solicitacao) {
@@ -81,6 +91,13 @@ export async function solicitarBanca(usuarioId: number, dados: Solicitacao) {
       throw new Error('Indique um presidente, dois avaliadores e um suplente.')
     }
     const horario = await validarHorario(dados.horario)
+    const agenda = await carregarOcupacao()
+    const inicio = inicioEmMs(horario.dataHoraInicio)
+    const fim = inicio + horario.duracaoMinutos * 60_000
+    if (!intervalosLivres([...ids], agenda.disponibilidades, agenda.bancas, agenda.membros, horario.salaId)
+      .some((intervalo) => intervalo.inicio <= inicio && fim <= intervalo.fim)) {
+      throw new Error('Este horário deixou de estar livre para todos os membros. Consulte outro horário.')
+    }
     const banca = await bancaService.criar({
       ...horario, tccId: dados.tccId, arquivoAvaliadoId: arquivo.id,
       status: 'SOLICITADA', criadoEm: new Date().toISOString(),
@@ -97,6 +114,7 @@ export async function solicitarBanca(usuarioId: number, dados: Solicitacao) {
       }
       throw new Error('Não foi possível registrar todos os membros. Tente novamente.')
     }
+    await avisarBanca(banca, 'CONVITE', (titulo) => `Você recebeu um convite para a banca de “${titulo}”.`)
     return banca
   })
 }
@@ -140,6 +158,9 @@ export async function mudarStatusBanca(usuarioId: number, bancaId: number, statu
       await validarHorario(banca, banca.id)
     }
     const atualizada = await bancaService.atualizar(banca.id, { status })
+    await avisarBanca(atualizada, 'AGENDAMENTO', (titulo) => status === 'CONFIRMADA'
+      ? `A banca de “${titulo}” foi confirmada para ${formatarHorario(banca.dataHoraInicio)}.`
+      : `A banca de “${titulo}” foi cancelada.`)
     try {
       await atualizarTccDaBanca(atualizada)
     } catch {
@@ -155,6 +176,7 @@ export async function reagendarBanca(usuarioId: number, bancaId: number, horario
     if (!bancaAtiva({ id, ...banca })) throw new Error('Esta banca não pode mais ser reagendada.')
     const novoHorario = await validarHorario(horario, id)
     // Substitui o registro para remover sala ou link quando a modalidade mudar.
-    await bancaService.substituir(id, { ...banca, salaId: undefined, linkRemoto: undefined, ...novoHorario, status: 'REAGENDADA' })
+    const atualizada = await bancaService.substituir(id, { ...banca, salaId: undefined, linkRemoto: undefined, ...novoHorario, status: 'REAGENDADA' })
+    await avisarBanca(atualizada, 'AGENDAMENTO', (titulo) => `A banca de “${titulo}” foi reagendada para ${formatarHorario(novoHorario.dataHoraInicio)}.`)
   })
 }

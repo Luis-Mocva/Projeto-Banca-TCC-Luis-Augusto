@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import Area, { Inicio } from './pages/Area'
+import Area from './pages/Area'
 import type { Sessao } from './pages/Area'
 import AgendaBancas from './pages/AgendaBancas'
+import Ata from './pages/Ata'
 import AvaliacaoBanca from './pages/AvaliacaoBanca'
 import CadastrarTcc from './pages/CadastrarTcc'
+import Disponibilidade from './pages/Disponibilidade'
 import Login from './pages/Login'
+import Notificacoes from './pages/Notificacoes'
+import Painel from './pages/Painel'
 import Periodos from './pages/Periodos'
 import Professores from './pages/Professores'
 import ResultadosBanca from './pages/ResultadosBanca'
@@ -65,19 +69,26 @@ export default function App() {
       <Routes>
         <Route path="/login" element={usuario ? <Navigate to={destino} replace /> : <Login entrar={entrar} />} />
         <Route path="/aluno" element={<Area perfil="ALUNO" usuario={usuario} sair={sair} />}>
-          <Route index element={<Inicio perfil="ALUNO" />} />
+          <Route index element={<Painel />} />
+          <Route path="notificacoes" element={<Notificacoes />} />
+          <Route path="atas/:bancaId" element={<Ata />} />
           <Route path="tcc" element={<CadastrarTcc />} />
           <Route path="pdfs" element={<VersoesTcc perfil="ALUNO" />} />
           <Route path="bancas" element={<SolicitarBanca />} />
           <Route path="resultados" element={<ResultadosBanca />} />
         </Route>
         <Route path="/professor" element={<Area perfil="PROFESSOR" usuario={usuario} sair={sair} />}>
-          <Route index element={<Inicio perfil="PROFESSOR" />} />
+          <Route index element={<Painel />} />
+          <Route path="notificacoes" element={<Notificacoes />} />
+          <Route path="atas/:bancaId" element={<Ata />} />
+          <Route path="disponibilidade" element={<Disponibilidade />} />
           <Route path="pdfs" element={<VersoesTcc perfil="PROFESSOR" />} />
           <Route path="avaliacoes" element={<AvaliacaoBanca />} />
         </Route>
         <Route path="/coordenador" element={<Area perfil="COORDENADOR" usuario={usuario} sair={sair} />}>
-          <Route index element={<Inicio perfil="COORDENADOR" />} />
+          <Route index element={<Painel />} />
+          <Route path="notificacoes" element={<Notificacoes />} />
+          <Route path="atas/:bancaId" element={<Ata />} />
           <Route path="salas" element={<Salas />} />
           <Route path="periodos" element={<Periodos />} />
           <Route path="professores" element={<Professores />} />

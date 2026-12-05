@@ -1,0 +1,24 @@
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  .area-conteudo:has(.ata-banca) {
+    width: 100%;
+    padding: 0 !important;
+  }
+
+  .ata-banca {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ata-banca .table-responsive {
+    overflow: visible;
+  }
+
+  .ata-banca tr,
+  .ata-assinaturas li {
+    break-inside: avoid;
+  }
+}

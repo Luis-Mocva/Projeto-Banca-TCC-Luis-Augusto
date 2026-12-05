@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import Alert from '../components/Alert'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
@@ -30,6 +30,7 @@ export default function ResultadosBanca() {
               <Badge variant={banca.resultado === 'REPROVADO' ? 'danger' : banca.resultado === 'APROVADO' ? 'success' : 'warning'}>
                 {rotulosResultado[banca.resultado]}
               </Badge>
+              <Link to={`/aluno/atas/${banca.id}`}>Ver ata</Link>
             </div>
           ) : <p className="text-body-secondary mb-0">Resultado ainda não publicado.</p>}
         </Card>

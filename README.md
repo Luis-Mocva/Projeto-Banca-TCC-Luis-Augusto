@@ -69,5 +69,11 @@ O coordenador tem acesso aos cadastros de salas, períodos letivos e professores
 - **RF12** · Agenda da coordenação com filtro por status, confirmação, reagendamento e cancelamento.
 - **RF13** · Registro de nota, parecer e exigência de correções pelos membros das bancas confirmadas.
 - **RF14** · Publicação da média e do resultado após as avaliações do presidente e dos dois avaliadores titulares. A média e a exigência de correções consideram os titulares. O suplente também pode registrar sua avaliação, inclusive depois da publicação. O aluno consulta o resultado na sua área.
+- **RF15** · Cadastro de disponibilidade pelos professores e seleção de horários em comum na solicitação, considerando a duração, as bancas já marcadas e a sala escolhida.
+- **RF16** · Ata imprimível com dados da defesa, composição, notas, pareceres e resultado. Use **Imprimir ata** para imprimir ou salvar em PDF pelo navegador.
+- **RF17** · Notificações de convites, agendamentos e resultados, com indicador de não lidas e marcação de leitura.
+- **RF18** · Painéis com contagens de bancas solicitadas, confirmadas e realizadas, além de próximas ações por perfil.
+
+Para demonstrar os bônus, entre como Ana. Em **Solicitar banca**, selecione o TCC de visualização do consumo de energia, os quatro professores e a data **08/12/2026**. Em **Resultados de banca**, a defesa sobre acessibilidade tem uma ata pronta para impressão. A conta também tem uma notificação de resultado para marcar como lida.
 
 Para consultar bancas com TCC e membros, use `/bancas?_expand=tcc&_embed=membrosBanca`. Consulte salas em `/salas` e associe pelo `salaId` quando ele estiver presente. Bancas remotas omitem `salaId` para evitar erros de exclusão com chaves nulas no JSON Server 0.17.4. Nessa versão, `_expand=sala` exige que todas as bancas consultadas tenham sala.

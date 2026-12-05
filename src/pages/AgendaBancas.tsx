@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import Alert from '../components/Alert'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
@@ -131,6 +131,7 @@ export default function AgendaBancas() {
               <p>PDF avaliado: {arquivo ? `Versão ${arquivo.versao} · ${arquivo.nomeOriginal}` : 'Indisponível'}</p>
               <p>{formatarHorario(selecionada.dataHoraInicio)} · {modalidades[selecionada.modalidade]}</p>
               {selecionada.linkRemoto && <p><a href={selecionada.linkRemoto} target="_blank" rel="noreferrer">Acessar reunião</a></p>}
+              {selecionada.resultado && <p><Link to={`/coordenador/atas/${selecionada.id}`}>Ver ata</Link></p>}
               <ul className="mb-0">{membros.map((membro) => (
                 <li key={membro.id}>{papeis[membro.papel]}: {professores.get(membro.professorId) ?? `Professor #${membro.professorId}`}</li>
               ))}</ul>

@@ -7,6 +7,7 @@ import Card from '../components/Card'
 import Select from '../components/Select'
 import { bancaAtiva, formatarHorario, modalidades, statusBanca } from '../models/agendamento'
 import type { HorarioBanca } from '../models/agendamento'
+import { horariosDoDia, intervalosLivres } from '../models/disponibilidade'
 import { carregarSolicitacoes, solicitarBanca } from '../services/fluxoBanca'
 import { mensagemErro } from '../services/mensagemErro'
 import type { Sessao } from './Area'
@@ -24,20 +25,26 @@ interface FormularioSolicitacaoProps {
   trabalho: Dados['trabalhos'][number]
   salas: Dados['salas']
   professores: Dados['professores']
+  agenda: Dados['agenda']
   concluir: () => void
 }
 
-function FormularioSolicitacao({ usuarioId, trabalho, salas, professores, concluir }: FormularioSolicitacaoProps) {
+function FormularioSolicitacao({ usuarioId, trabalho, salas, professores, agenda, concluir }: FormularioSolicitacaoProps) {
   const [arquivo, setArquivo] = useState(String(trabalho.arquivos[0]?.id ?? ''))
   const [membros, setMembros] = useState<string[]>([String(trabalho.tcc.orientadorId), '', '', ''])
   const [erro, setErro] = useState('')
   const [erroMembros, setErroMembros] = useState(false)
   const [ocupado, setOcupado] = useState(false)
   const opcoes = [{ value: '', label: 'Selecione', disabled: true }, ...professores]
+  const listaValida = membros.every((id) => professores.some(({ value }) => String(value) === id)) && new Set(membros).size === membros.length
+
+  function horarios(dia: string, duracao: number, salaId?: number) {
+    if (!dia || !listaValida) return []
+    return horariosDoDia(intervalosLivres(membros.map(Number), agenda.disponibilidades, agenda.bancas, agenda.membros, salaId), dia, duracao)
+  }
 
   async function salvar(horario: HorarioBanca) {
     setErro('')
-    const listaValida = membros.every((id) => professores.some(({ value }) => String(value) === id)) && new Set(membros).size === membros.length
     setErroMembros(!listaValida)
     if (!listaValida) return
     setOcupado(true)
@@ -57,7 +64,7 @@ function FormularioSolicitacao({ usuarioId, trabalho, salas, professores, conclu
   return (
     <Card title="Dados da banca">
       {erro && <Alert variant="danger">{erro}</Alert>}
-      <FormularioHorario salas={salas} ocupado={ocupado} acao="Enviar solicitação" salvar={salvar}>
+      <FormularioHorario salas={salas} ocupado={ocupado} acao="Enviar solicitação" salvar={salvar} horarios={horarios}>
         <Select label="PDF avaliado" name="arquivo" value={arquivo} onChange={setArquivo} options={trabalho.arquivos.map(({ id, versao, nomeOriginal }) => ({
           value: id, label: `Versão ${versao} · ${nomeOriginal}`,
         }))} />
@@ -101,7 +108,7 @@ export default function SolicitarBanca() {
           {dados.professores.length < 4
             ? <Alert variant="warning">São necessários quatro professores disponíveis para compor a banca.</Alert>
             : <FormularioSolicitacao key={selecionado.tcc.id} usuarioId={id} trabalho={selecionado} salas={dados.salas}
-                professores={dados.professores} concluir={() => { setSucesso(true); recarregar() }} />}
+                professores={dados.professores} agenda={dados.agenda} concluir={() => { setSucesso(true); recarregar() }} />}
         </>
       )}
       {bancas.length > 0 && (
