@@ -14,7 +14,7 @@ Sistema acadêmico de agendamento de bancas e envio de PDFs de TCC.
    docker compose ps
    ```
 
-3. Confira se os dois serviços estão em execução. Abra a [interface](http://localhost:5173) e a [coleção de usuários da API](http://localhost:3001/usuarios). Nesta etapa a interface exibe “BancaTCC” e a API retorna `[]`.
+3. Confira se os dois serviços estão em execução. Abra a [interface](http://localhost:5173) e a [coleção de usuários da API](http://localhost:3001/usuarios), que contém as contas de demonstração.
 4. Para acompanhar a saída ou encerrar o ambiente, execute o comando correspondente na mesma pasta:
 
    ```powershell
@@ -32,8 +32,6 @@ Na pasta `bancatcc`, com Node.js 22.22.0, rode `npm install`. Inicie `npm run ap
 
 ## Etapas da atividade
 
-O [passo a passo em ETAPAS.md](ETAPAS.md) detalha as tarefas, as conferências e o uso do CRUD de referência.
-
 1. **Ambiente.** Criar o projeto Vite com React e TypeScript estrito, importar Bootstrap 5, instalar React Router e preparar o JSON Server 0.17.4.
 2. **Dados e API.** Criar os modelos do MER em `src/models` e os serviços tipados em `src/services`. Popular o `db.json` com pelo menos 2 alunos, 4 professores, 3 salas, 1 período, 2 TCCs e 2 bancas.
 3. **Componentes.** Criar Button, Input, Select, TextArea, FileInput, Badge, Card, Table, Modal, Alert, Navbar e Sidebar em `src/components` antes de implementar as telas.
@@ -43,4 +41,14 @@ O [passo a passo em ETAPAS.md](ETAPAS.md) detalha as tarefas, as conferências e
 7. **Bônus (RF15–RF18).** Implementar disponibilidade, ata, notificações e painel inicial conforme a prioridade da equipe.
 8. **Entrega.** Validar o build e os fluxos por perfil. Registrar os integrantes, credenciais de teste e RFs concluídos neste README. Manter commits frequentes e descritivos, disponibilizar o repositório ao professor e preparar o ZIP no formato do enunciado, excluindo `node_modules/`.
 
-Neste ponto, o projeto contém a base do ambiente. Os dados de demonstração, credenciais e requisitos funcionais entram nas etapas seguintes.
+## Contas de demonstração
+
+Estas contas fictícias estão disponíveis em `/usuarios` para o futuro fluxo de login.
+
+| Perfil | E-mail | Senha |
+| --- | --- | --- |
+| Aluno | ana@univ.edu.br | 123 |
+| Professor | carlos@univ.edu.br | 123 |
+| Coordenador | helena@univ.edu.br | 123 |
+
+Para consultar bancas com TCC e membros, use `/bancas?_expand=tcc&_embed=membrosBanca`. Consulte salas em `/salas` e associe pelo `salaId` quando ele estiver presente. Bancas remotas omitem `salaId` para evitar erros de exclusão com chaves nulas no JSON Server 0.17.4. Nessa versão, `_expand=sala` exige que todas as bancas consultadas tenham sala.
