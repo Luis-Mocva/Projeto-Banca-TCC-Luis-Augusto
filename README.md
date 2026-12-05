@@ -59,5 +59,8 @@ O coordenador tem acesso aos cadastros de salas, períodos letivos e professores
 - **RF02** · Cadastro, listagem, edição e exclusão de salas.
 - **RF03** · Cadastro, listagem, edição e exclusão de períodos letivos.
 - **RF04** · Cadastro, listagem, edição e exclusão de professores.
+- **RF05** · Cadastro de TCC pelo aluno com orientador, coorientador opcional e período letivo.
+- **RF06–RF08** · Registro de versões, validação de PDF de até 20 MB e histórico de pareceres para aluno, orientador e coorientador. O JSON Server guarda somente os metadados dos arquivos.
+- **RF09** · Aprovação ou rejeição pelo orientador. Aprovar uma versão pré-banca de um TCC em andamento o deixa apto para solicitar banca.
 
 Para consultar bancas com TCC e membros, use `/bancas?_expand=tcc&_embed=membrosBanca`. Consulte salas em `/salas` e associe pelo `salaId` quando ele estiver presente. Bancas remotas omitem `salaId` para evitar erros de exclusão com chaves nulas no JSON Server 0.17.4. Nessa versão, `_expand=sala` exige que todas as bancas consultadas tenham sala.

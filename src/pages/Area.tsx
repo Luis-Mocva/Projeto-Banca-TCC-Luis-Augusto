@@ -13,8 +13,15 @@ const nomesPerfil: Record<PerfilUsuario, string> = {
 }
 
 const menus: Record<PerfilUsuario, MenuItem[]> = {
-  ALUNO: [{ to: '/aluno', label: 'Início', end: true }],
-  PROFESSOR: [{ to: '/professor', label: 'Início', end: true }],
+  ALUNO: [
+    { to: '/aluno', label: 'Início', end: true },
+    { to: '/aluno/tcc', label: 'Cadastrar TCC' },
+    { to: '/aluno/pdfs', label: 'Envio de PDF' },
+  ],
+  PROFESSOR: [
+    { to: '/professor', label: 'Início', end: true },
+    { to: '/professor/pdfs', label: 'Revisão de PDFs' },
+  ],
   COORDENADOR: [
     { to: '/coordenador', label: 'Início', end: true },
     { to: '/coordenador/salas', label: 'Salas' },
@@ -48,7 +55,7 @@ export default function Area({ perfil, usuario, sair }: AreaProps) {
           <Sidebar heading={nomesPerfil[perfil]} items={menus[perfil]} />
         </div>
         <main className="col-md-9 col-lg-10 p-3 p-lg-4">
-          <Outlet />
+          <Outlet context={usuario} />
         </main>
       </div>
     </div>

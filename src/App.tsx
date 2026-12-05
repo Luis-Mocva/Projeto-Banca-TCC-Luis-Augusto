@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Area, { Inicio } from './pages/Area'
 import type { Sessao } from './pages/Area'
+import CadastrarTcc from './pages/CadastrarTcc'
 import Login from './pages/Login'
 import Periodos from './pages/Periodos'
 import Professores from './pages/Professores'
 import Salas from './pages/Salas'
+import VersoesTcc from './pages/VersoesTcc'
 import type { Usuario } from './models/Usuario'
 import { rotaPerfil } from './rotas'
 import { usuarioService } from './services/usuarioService'
@@ -60,9 +62,12 @@ export default function App() {
         <Route path="/login" element={usuario ? <Navigate to={destino} replace /> : <Login entrar={entrar} />} />
         <Route path="/aluno" element={<Area perfil="ALUNO" usuario={usuario} sair={sair} />}>
           <Route index element={<Inicio perfil="ALUNO" />} />
+          <Route path="tcc" element={<CadastrarTcc />} />
+          <Route path="pdfs" element={<VersoesTcc perfil="ALUNO" />} />
         </Route>
         <Route path="/professor" element={<Area perfil="PROFESSOR" usuario={usuario} sair={sair} />}>
           <Route index element={<Inicio perfil="PROFESSOR" />} />
+          <Route path="pdfs" element={<VersoesTcc perfil="PROFESSOR" />} />
         </Route>
         <Route path="/coordenador" element={<Area perfil="COORDENADOR" usuario={usuario} sair={sair} />}>
           <Route index element={<Inicio perfil="COORDENADOR" />} />
