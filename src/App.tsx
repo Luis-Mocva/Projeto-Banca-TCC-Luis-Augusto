@@ -3,10 +3,12 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Area, { Inicio } from './pages/Area'
 import type { Sessao } from './pages/Area'
 import AgendaBancas from './pages/AgendaBancas'
+import AvaliacaoBanca from './pages/AvaliacaoBanca'
 import CadastrarTcc from './pages/CadastrarTcc'
 import Login from './pages/Login'
 import Periodos from './pages/Periodos'
 import Professores from './pages/Professores'
+import ResultadosBanca from './pages/ResultadosBanca'
 import Salas from './pages/Salas'
 import SolicitarBanca from './pages/SolicitarBanca'
 import VersoesTcc from './pages/VersoesTcc'
@@ -67,10 +69,12 @@ export default function App() {
           <Route path="tcc" element={<CadastrarTcc />} />
           <Route path="pdfs" element={<VersoesTcc perfil="ALUNO" />} />
           <Route path="bancas" element={<SolicitarBanca />} />
+          <Route path="resultados" element={<ResultadosBanca />} />
         </Route>
         <Route path="/professor" element={<Area perfil="PROFESSOR" usuario={usuario} sair={sair} />}>
           <Route index element={<Inicio perfil="PROFESSOR" />} />
           <Route path="pdfs" element={<VersoesTcc perfil="PROFESSOR" />} />
+          <Route path="avaliacoes" element={<AvaliacaoBanca />} />
         </Route>
         <Route path="/coordenador" element={<Area perfil="COORDENADOR" usuario={usuario} sair={sair} />}>
           <Route index element={<Inicio perfil="COORDENADOR" />} />

@@ -18,10 +18,12 @@ const menus: Record<PerfilUsuario, MenuItem[]> = {
     { to: '/aluno/tcc', label: 'Cadastrar TCC' },
     { to: '/aluno/pdfs', label: 'Envio de PDF' },
     { to: '/aluno/bancas', label: 'Solicitar banca' },
+    { to: '/aluno/resultados', label: 'Resultados de banca' },
   ],
   PROFESSOR: [
     { to: '/professor', label: 'Início', end: true },
     { to: '/professor/pdfs', label: 'Revisão de PDFs' },
+    { to: '/professor/avaliacoes', label: 'Avaliações de bancas' },
   ],
   COORDENADOR: [
     { to: '/coordenador', label: 'Início', end: true },

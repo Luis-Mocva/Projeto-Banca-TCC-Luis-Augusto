@@ -67,5 +67,7 @@ O coordenador tem acesso aos cadastros de salas, períodos letivos e professores
 - **RF10** · Solicitação de banca para TCC apto, com PDF pré-banca aprovado e indicação de presidente, dois avaliadores e suplente.
 - **RF11** · Bloqueio de conflitos de sala na solicitação e no reagendamento. Um horário pode começar no instante em que o anterior termina.
 - **RF12** · Agenda da coordenação com filtro por status, confirmação, reagendamento e cancelamento.
+- **RF13** · Registro de nota, parecer e exigência de correções pelos membros das bancas confirmadas.
+- **RF14** · Publicação da média e do resultado após as avaliações do presidente e dos dois avaliadores titulares. A média e a exigência de correções consideram os titulares. O suplente também pode registrar sua avaliação, inclusive depois da publicação. O aluno consulta o resultado na sua área.
 
 Para consultar bancas com TCC e membros, use `/bancas?_expand=tcc&_embed=membrosBanca`. Consulte salas em `/salas` e associe pelo `salaId` quando ele estiver presente. Bancas remotas omitem `salaId` para evitar erros de exclusão com chaves nulas no JSON Server 0.17.4. Nessa versão, `_expand=sala` exige que todas as bancas consultadas tenham sala.
