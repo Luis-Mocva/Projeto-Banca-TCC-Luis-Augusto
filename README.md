@@ -43,12 +43,21 @@ Na pasta `bancatcc`, com Node.js 22.22.0, rode `npm install`. Inicie `npm run ap
 
 ## Contas de demonstração
 
-Estas contas fictícias estão disponíveis em `/usuarios` para o futuro fluxo de login.
+Use estas contas fictícias na tela de login.
 
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
 | Aluno | ana@univ.edu.br | 123 |
 | Professor | carlos@univ.edu.br | 123 |
 | Coordenador | helena@univ.edu.br | 123 |
+
+O coordenador tem acesso aos cadastros de salas, períodos letivos e professores. Ao cadastrar um professor, é possível vincular uma conta disponível ou criar uma conta fictícia com perfil Professor.
+
+## Requisitos implementados
+
+- **RF01** · Login simulado com direcionamento por perfil e bloqueio de contas inativas.
+- **RF02** · Cadastro, listagem, edição e exclusão de salas.
+- **RF03** · Cadastro, listagem, edição e exclusão de períodos letivos.
+- **RF04** · Cadastro, listagem, edição e exclusão de professores.
 
 Para consultar bancas com TCC e membros, use `/bancas?_expand=tcc&_embed=membrosBanca`. Consulte salas em `/salas` e associe pelo `salaId` quando ele estiver presente. Bancas remotas omitem `salaId` para evitar erros de exclusão com chaves nulas no JSON Server 0.17.4. Nessa versão, `_expand=sala` exige que todas as bancas consultadas tenham sala.
