@@ -1,0 +1,18 @@
+services:
+  frontend:
+    build: .
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--strictPort"]
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./src:/app/src:ro
+
+  api:
+    build: .
+    command: ["/app/node_modules/.bin/json-server", "--watch", "/dados/db.json", "--host", "0.0.0.0", "--port", "3001"]
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - .:/dados

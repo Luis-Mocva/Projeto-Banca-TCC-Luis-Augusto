@@ -1,1 +1,46 @@
-# Projeto-Banca-TCC-Luis-Augusto
+# BancaTCC
+
+Sistema acadêmico de agendamento de bancas e envio de PDFs de TCC.
+
+## Etapa 1 · Ambiente de desenvolvimento com Docker
+
+1. No Windows, instale e abra o Docker Desktop com o backend WSL 2. [Guia oficial de instalação](https://docs.docker.com/desktop/setup/install/windows-install/).
+2. Abra o PowerShell na pasta que contém `bancatcc` e execute:
+
+   ```powershell
+   cd bancatcc
+   docker compose version
+   docker compose up --build -d
+   docker compose ps
+   ```
+
+3. Confira se os dois serviços estão em execução. Abra a [interface](http://localhost:5173) e a [coleção de usuários da API](http://localhost:3001/usuarios). Nesta etapa a interface exibe “BancaTCC” e a API retorna `[]`.
+4. Para acompanhar a saída ou encerrar o ambiente, execute o comando correspondente na mesma pasta:
+
+   ```powershell
+   docker compose logs -f
+   docker compose down
+   ```
+
+O Dockerfile fixa a versão do Node.js. O `npm ci` instala as dependências a partir do `package-lock.json`. Alterações em `src/` são lidas pelo Vite durante o desenvolvimento e dados gravados pela API persistem no `db.json` local. Rode `docker compose up --build -d` após mudar as dependências ou a configuração do Vite.
+
+Para validar o build dentro do Docker, rode `docker compose run --rm frontend npm run build`.
+
+### Execução com npm (exigida no enunciado)
+
+Na pasta `bancatcc`, com Node.js 22.22.0, rode `npm install`. Inicie `npm run api` em um terminal e `npm run dev` em outro. O build é executado com `npm run build`.
+
+## Etapas da atividade
+
+O [passo a passo em ETAPAS.md](ETAPAS.md) detalha as tarefas, as conferências e o uso do CRUD de referência.
+
+1. **Ambiente.** Criar o projeto Vite com React e TypeScript estrito, importar Bootstrap 5, instalar React Router e preparar o JSON Server 0.17.4.
+2. **Dados e API.** Criar os modelos do MER em `src/models` e os serviços tipados em `src/services`. Popular o `db.json` com pelo menos 2 alunos, 4 professores, 3 salas, 1 período, 2 TCCs e 2 bancas.
+3. **Componentes.** Criar Button, Input, Select, TextArea, FileInput, Badge, Card, Table, Modal, Alert, Navbar e Sidebar em `src/components` antes de implementar as telas.
+4. **Login e cadastros (RF01–RF04).** Criar as rotas por perfil e os CRUDs de salas, períodos e professores.
+5. **TCC e PDF (RF05–RF09).** Cadastrar TCC, validar PDFs de até 20 MB, registrar metadados e versões e permitir aprovação ou rejeição pelo orientador.
+6. **Banca e resultado (RF10–RF14).** Implementar solicitação, conflito de sala, agenda, avaliações e cálculo do resultado com as notas dos titulares.
+7. **Bônus (RF15–RF18).** Implementar disponibilidade, ata, notificações e painel inicial conforme a prioridade da equipe.
+8. **Entrega.** Validar o build e os fluxos por perfil. Registrar os integrantes, credenciais de teste e RFs concluídos neste README. Manter commits frequentes e descritivos, disponibilizar o repositório ao professor e preparar o ZIP no formato do enunciado, excluindo `node_modules/`.
+
+Neste ponto, o projeto contém a base do ambiente. Os dados de demonstração, credenciais e requisitos funcionais entram nas etapas seguintes.
